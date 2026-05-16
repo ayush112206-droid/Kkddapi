@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "name": "disha-api",
+  "builds": [
+    {
+      "src": "api/*.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/allcourses",
+      "dest": "/api/allcourses.js"
+    },
+    {
+      "src": "/api/mycourses",
+      "dest": "/api/mycourses.js"
+    },
+    {
+      "src": "/api/subjects",
+      "dest": "/api/subjects.js"
+    },
+    {
+      "src": "/api/topics",
+      "dest": "/api/topics.js"
+    },
+    {
+      "src": "/api/concepts",
+      "dest": "/api/concepts.js"
+    },
+    {
+      "src": "/api/content",
+      "dest": "/api/content.js"
+    },
+    {
+      "src": "/api/video",
+      "dest": "/api/video.js"
+    },
+    {
+      "src": "/api/tests",
+      "dest": "/api/tests.js"
+    },
+    {
+      "src": "/api/questions",
+      "dest": "/api/questions.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/allcourses.js"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type" },
+        { "key": "Cache-Control", "value": "s-maxage=60, stale-while-revalidate=300" }
+      ]
+    }
+  ]
+}

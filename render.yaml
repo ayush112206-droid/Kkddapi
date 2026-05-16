@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: disha-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      # ── User credentials (set in Render dashboard) ──
+      - key: USER0_ID
+        sync: false
+      - key: USER0_TOKEN
+        sync: false
+      - key: USER1_ID
+        sync: false
+      - key: USER1_TOKEN
+        sync: false
+      - key: USER2_ID
+        sync: false
+      - key: USER2_TOKEN
+        sync: false
+      - key: USER3_ID
+        sync: false
+      - key: USER3_TOKEN
+        sync: false
+      # ── Optional overrides ──
+      - key: BASE_URL
+        value: https://dishaonlineclassesapi.classx.co.in
+      - key: DECRYPT_KEY
+        sync: false
